@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Card</title>
+<style>
+  body {
+    background-color: #424852;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    background: #070212;
+    padding: 25px;
+    border-radius: 20px;
+    width: 340px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .avatar {
+    background: linear-gradient(135deg, #0f63a3, #bccee3);
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 24px;
+  }
+
+  .info h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .info p {
+    font-size: 13px;
+    color: #efeeee;
+    margin: 4px 0 0 0;
+  }
+
+  .item {
+    background: #1a1a1f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+  }
+
+  .item:hover {
+    background: #23232a;
+  }
+
+  .item span {
+    font-size: 14px;
+  }
+
+  .copy-btn {
+    background: #2b2b33;
+    border: none;
+    color: #bdbdbd;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .copy-btn:hover {
+    background: #288169;
+    color: #ffffff;
+  }
+
+  .icon {
+    margin-right: 10px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="avatar"><img src="data:image/png;base64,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"  width="64" height="64">
+</div>
+    <div class="info">
+      <h2>Mohan Akurati</h2>
+      <p>A Engineer in Electronics and communication • B.Tech SRM AP</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <span>📧 Gmail — mohanakurati1@gmail.com</span>
+    <button class="copy-btn" onclick="copyText('mohanakurati1@gmail.com')">Copy</button>
+  </div>
+
+  <div class="item">
+    <span>📸 Instagram — @mr_mohan_666</span>
+    <button class="copy-btn" onclick="copyText('mr_mohan_666')">Copy</button>
+  </div>
+
+  <div class="item">
+    <span>💼 LinkedIn — Mohan Akurati</span>
+    <button class="copy-btn" onclick="copyText('Mohan Akurati')">Copy</button>
+  </div>
+
+  <div class="item">
+    <span>📘 Snapchat — mohan224931</span>
+    <button class="copy-btn" onclick="copyText('mohan224931')">Copy</button>
+  </div>
+
+  <div class="item">
+    <span>💻 GitHub — @mohan-akurati</span>
+    <button class="copy-btn" onclick="copyText('@mohan-akurati')">Copy</button>
+  </div>
+
+  <div class="item">
+    <span>🐦 X — @mohan akurati</span>
+    <button class="copy-btn" onclick="copyText('@mohan akurati')">Copy</button>
+  </div>
+</div>
+
+<script>
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  alert("Copied: " + text);
+}
+</script>
+
+</body>
+</html> 
